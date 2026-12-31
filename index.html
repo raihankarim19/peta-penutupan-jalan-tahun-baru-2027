@@ -135,7 +135,7 @@ for(const r of roads){r.p.forEach(c=>r.lines.push(line(c,'part')))}
 for(const r of roads){r.f.forEach(c=>r.lines.push(line(c,'full')))}
 const at={0:[-6.1905,106.823],1:[-6.2131,106.8197],2:[-6.2202,106.8113],3:[-6.2174,106.8122],21:[-6.2191,106.8160],7:[-6.2030,106.8214],17:[-6.2041,106.8275],8:[-6.1995,106.8212],10:[-6.1961,106.8190],25:[-6.1755,106.8230],26:[-6.1697,106.8217],5:[-6.2040,106.8160],19:[-6.2226,106.8221],15:[-6.1985,106.8268],16:[-6.2003,106.8252]};
 const len=c=>c.reduce((s,p,i)=>i?s+Math.hypot(p[0]-c[i-1][0],p[1]-c[i-1][1]):0,0);
-const pop=L.popup({maxWidth:270,autoPan:false});let cur=null;
+const pop=L.popup({maxWidth:270,autoPanPaddingTopLeft:[10,68],autoPanPaddingBottomRight:[10,10]});let cur=null;
 const pick=(r,p)=>{cur=r;$('map').classList.toggle('sel',!!r);for(const q of roads){q.lines.forEach(l=>l.getElement()?.classList.toggle('on',q===r));$('r'+q.n).setAttribute('aria-pressed',q===r)}
  if(!r){map.closePopup();return}
  pop.setLatLng(p||r.at).setContent(`<b>${r.n?r.n+'. ':''}${r.name}</b>${r.note}<br><a href="https://www.google.com/maps/search/?api=1&query=${r.at[0].toFixed(5)},${r.at[1].toFixed(5)}" target="_blank" rel="noopener">Buka di Google Maps</a>`).openOn(map)};
